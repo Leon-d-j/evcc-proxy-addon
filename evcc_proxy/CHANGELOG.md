@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-06
+
+- Fix "not connected to a server": rewrite Host/Origin headers so evcc accepts the websocket via HA ingress.
+
 ## [1.0.0] - 2026-05-08
 
 ### Added

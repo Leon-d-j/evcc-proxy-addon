@@ -1,6 +1,6 @@
 name: "evcc Proxy"
 description: "Provides access to a separate evcc instance from your Home Assistant sidebar."
-version: "1.0.0"
+version: "1.0.1"
 slug: "evcc_proxy"
 init: false
 arch:

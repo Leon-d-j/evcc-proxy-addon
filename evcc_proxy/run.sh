@@ -13,7 +13,9 @@ server {
 
     location / {
         proxy_pass ${EVCC_URL}/;
-        proxy_set_header Host \$host;
+        # evcc checks the websocket Origin against Host; behind HA ingress they differ (403 -> "not connected to a server").
+        proxy_set_header Host ${EVCC_IP}:${EVCC_PORT};
+        proxy_set_header Origin ${EVCC_URL};
         proxy_set_header X-Real-IP \$remote_addr;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
